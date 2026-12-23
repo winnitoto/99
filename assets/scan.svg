@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="41.0448" height="41.0448" viewBox="0 0 41.0448 41.0448" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/bell" clip-path="url(#clip0_0_82)">
+<circle id="Ellipse 1" cx="20.5224" cy="20.5224" r="20.5224" fill="#F3F3F2"/>
+<g id="Frame">
+<path id="Vector" d="M14.0105 16.6807V13.3057H17.3855" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+<path id="Vector_2" d="M17.3855 26.8057H14.0105V23.4307" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+<path id="Vector_3" d="M27.5105 23.4307V26.8057H24.1355" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+<path id="Vector_4" d="M24.1355 13.3057H27.5105V16.6807" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+<path id="Vector_5" d="M15.5105 20.0557H26.0105" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_82">
+<rect width="41.0448" height="41.0448" fill="white"/>
+</clipPath>
+</defs>
+</svg>
