@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>行情 · UOOQ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="market.js" defer></script>
+</head>
+<body>
+  <div class="screen">
+    <header>
+      <div class="status" aria-hidden="true"><span>9:41</span><img src="assets/status.svg" alt=""></div>
+      <div class="toolbar">
+        <div class="logo" role="img" aria-label="UOOQ"><img src="assets/logo-left.svg" alt=""><img src="assets/logo-right.svg" alt=""></div>
+        <label class="search"><img src="assets/search.svg" alt=""><input type="search" id="search" aria-label="搜索交易对" placeholder="UOOQ平台币上线" autocomplete="off" spellcheck="false"></label>
+        <img class="scan" src="assets/scan.svg" alt="扫一扫">
+      </div>
+    </header>
+    <main id="market">
+      <section class="summary" aria-label="市场概览">
+        <article class="card focus">
+          <h2>焦点资产</h2>
+          <div class="pair"><img src="assets/btc.png" alt="">BTC/ USDT</div>
+          <strong class="focus-price">63709.53</strong>
+          <span class="growth"><img src="assets/rise.svg" alt="上涨">100.84%</span>
+        </article>
+        <article class="card sentiment">
+          <h2>列表情绪</h2>
+          <div class="reading"><strong>65<small>%</small></strong>上涨</div>
+          <p>7个有效报价 非全市场</p>
+        </article>
+      </section>
+      <div class="categories" role="group" aria-label="市场类别">
+        <button aria-pressed="true">加密货币</button><button aria-pressed="false">TradFi</button><button aria-pressed="false">DEX</button><button aria-pressed="false">合约</button>
+      </div>
+      <div class="rankings" role="group" aria-label="榜单">
+        <button aria-pressed="false">热门</button><button aria-pressed="false">涨幅榜</button><button aria-pressed="true">新币榜</button><button aria-pressed="false">交易额</button>
+      </div>
+      <ul id="quotes" class="quotes" aria-label="行情列表"></ul>
+      <p id="empty" class="empty" role="status" hidden></p>
+    </main>
+    <footer>
+      <nav aria-label="主导航">
+        <span><i class="home-icon"><img src="assets/nav-home.svg" alt=""></i>首页</span>
+        <a href="#market" aria-current="page"><img src="assets/nav-market.svg" alt="">行情</a>
+        <span><img src="assets/nav-space.svg" alt="">空间</span>
+        <span><img src="assets/nav-pay.svg" alt="">支付</span>
+        <span><img src="assets/nav-wallet.svg" alt="">钱包</span>
+      </nav>
+      <div class="indicator" aria-hidden="true"></div>
+    </footer>
+  </div>
+  <template id="quote">
+    <li class="quote">
+      <div class="asset"><img class="coin" alt=""><div><div><b></b><span>/USDT</span></div><small class="volume"></small></div></div>
+      <img class="trend" alt="">
+      <div class="price"><b></b><small></small></div>
+      <span class="change"></span>
+    </li>
+  </template>
+</body>
+</html>
