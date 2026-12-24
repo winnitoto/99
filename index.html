@@ -4,8 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>行情 · UOOQ</title>
+  <title>首页 · UOOQ</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="space-wallet.css">
+  <script src="space-wallet.js" defer></script>
+  <script src="app.js" defer></script>
   <script src="market.js" defer></script>
 </head>
 <body>
@@ -14,11 +18,67 @@
       <div class="status" aria-hidden="true"><span>9:41</span><img src="assets/status.svg" alt=""></div>
       <div class="toolbar">
         <div class="logo" role="img" aria-label="UOOQ"><img src="assets/logo-left.svg" alt=""><img src="assets/logo-right.svg" alt=""></div>
-        <label class="search"><img src="assets/search.svg" alt=""><input type="search" id="search" aria-label="搜索交易对" placeholder="UOOQ平台币上线" autocomplete="off" spellcheck="false"></label>
+        <label class="search"><img src="assets/search.svg" alt=""><input type="search" id="search" aria-label="搜索交易对" placeholder="UOOQ平台币上线" autocomplete="off" spellcheck="false"><input type="search" id="space-search" aria-label="搜索空间动态" placeholder="UOOQ平台币上线" autocomplete="off" hidden></label>
+        <button class="space-add" hidden aria-label="发布分享" aria-expanded="true" aria-controls="space-share-menu"><img src="assets/space/add.svg" alt=""></button>
         <img class="scan" src="assets/scan.svg" alt="扫一扫">
       </div>
     </header>
-    <main id="market">
+    <main id="home" aria-label="首页">
+      <div class="welcome-art" role="img" aria-label="Hello，四个 UOOQ 吉祥物">
+        <img src="assets/home/halo.svg" alt="" style="left:7.960%;top:12.046%;width:103.980%">
+        <img src="assets/home/hello.svg" alt="" style="left:40.960%;top:19.939%;width:28.710%;transform:rotate(7.89deg)">
+        <img src="assets/home/quote-left.svg" alt="" style="left:31.467%;top:15.501%;width:4.933%;transform:rotate(20.29deg)">
+        <img src="assets/home/quote-right.svg" alt="" style="left:73.200%;top:24.475%;width:4.400%">
+        <img src="assets/home/yellow.svg" alt="" style="left:8.523%;top:51.405%;width:25.183%">
+        <img src="assets/home/black.svg" alt="" style="left:30.264%;top:40.326%;width:24.301%;transform:rotate(-31.58deg)">
+        <img src="assets/home/eye-left.svg" alt="" style="left:37.867%;top:47.885%;width:7.200%">
+        <img src="assets/home/eye-right.svg" alt="" style="left:44.347%;top:47.885%;width:7.200%">
+        <img src="assets/home/blue.svg" alt="" style="left:51.591%;top:49.694%;width:22.261%;transform:scaleY(-1) rotate(-179.3deg)">
+        <img src="assets/home/eye-left.svg" alt="" style="left:54.709%;top:63.108%;width:7.200%;transform:rotate(-32.8deg)">
+        <img src="assets/home/eye-right.svg" alt="" style="left:60.157%;top:57.740%;width:7.200%;transform:rotate(-32.8deg)">
+        <img src="assets/home/green.svg" alt="" style="left:70.648%;top:56.341%;width:21.805%">
+        <img src="assets/home/green-eyes.svg" alt="" style="left:73.456%;top:68.334%;width:12.145%">
+      </div>
+      <div class="home-inner">
+        <div class="account-actions"><button>登录</button><button>注册</button></div>
+        <div class="services">
+          <div class="service-strip">
+            <button><img src="assets/home/packet.svg" alt="">红包</button>
+            <button><img src="assets/home/transfer.svg" alt="">转账</button>
+            <button><img src="assets/home/collect.svg" alt="">收款</button>
+            <button><img src="assets/home/coins.svg" alt="">收款</button>
+          </div>
+          <button id="all-services" aria-expanded="false"><img src="assets/home/all.svg" alt="">全部</button>
+        </div>
+        <section class="promotion">
+          <h2>娱乐空间瓜分1250万</h2>
+          <p>分享发现交流立即参与瓜分UOOQ平台币</p>
+          <img src="assets/home/banner-mascot.svg" alt="">
+        </section>
+        <div class="home-filters" role="group" aria-label="首页行情分类">
+          <button aria-pressed="false">自选<img src="assets/home/caret.svg" alt=""></button>
+          <button aria-pressed="false">新币榜</button>
+          <button aria-pressed="true">加密货币</button>
+          <button aria-pressed="false">TradFi</button>
+          <button aria-pressed="false">Dex</button>
+          <button aria-pressed="false">Printr</button>
+        </div>
+        <div class="ticker-cards">
+          <article><h3><span class="ticker-icon"><img src="assets/btc.png" alt=""></span>Bitcoin</h3><b>80,414.77</b><small>-0.33%</small><img class="ticker-trend" src="assets/home/card-trend.svg" alt=""></article>
+          <article><h3><span class="ticker-icon"><img src="assets/home/ethereum.png" alt=""></span>Ethereum</h3><b>2,337.54</b><small>-1.24%</small><img class="ticker-trend" src="assets/home/card-trend.svg" alt=""></article>
+          <article><h3><span class="ticker-icon masked"><img src="assets/btc.png" alt=""></span>ADX</h3><b>0.055</b><small>-3.68%</small><img class="ticker-trend" src="assets/home/card-trend.svg" alt=""></article>
+        </div>
+        <ul id="home-quotes" class="quotes" aria-label="首页行情列表"></ul>
+        <p id="home-empty" class="empty" role="status" hidden></p>
+        <a href="#market" class="more-quotes">查看更多</a>
+        <section class="news"><h2>热门资讯</h2>
+          <article><h3><span class="news-icon"><img src="assets/btc.png" alt=""></span>BTC <em>-0.32%</em></h3><p>Anthony Pompliano：看好 BTC、黄金与 AI，预测市场和算力市场值得关注</p><small>40 分钟前・PANews</small></article>
+          <article><h3><span class="news-icon masked"><img src="assets/btc.png" alt=""></span>加密资讯</h3><p>Anthony Pompliano：看好 BTC、黄金与 AI，预测市场和算力市场值得关注</p><small>40 分钟前・PANews</small></article>
+          <article><h3><span class="news-icon masked"><img src="assets/btc.png" alt=""></span>加密资讯</h3><p>Anthony Pompliano：看好 BTC、黄金与 AI，预测市场和算力市场值得关注</p><small>40 分钟前・PANews</small></article>
+        </section>
+      </div>
+    </main>
+    <main id="market" hidden>
       <section class="summary" aria-label="市场概览">
         <article class="card focus">
           <h2>焦点资产</h2>
@@ -41,17 +101,87 @@
       <ul id="quotes" class="quotes" aria-label="行情列表"></ul>
       <p id="empty" class="empty" role="status" hidden></p>
     </main>
+    <main id="space" aria-label="空间" hidden>
+      <div class="space-types" role="group" aria-label="空间分类">
+        <button aria-pressed="true">娱乐空间</button>
+        <button aria-pressed="false">专业空间</button>
+        <button aria-pressed="false">带单空间</button>
+        <button aria-pressed="false">消息空间</button>
+      </div>
+      <div class="topics" aria-label="生活分享话题">
+        <button class="topic green" data-preview aria-label="生活分享，5篇"><span class="topic-avatar"><img src="assets/space/topic-green.png" alt=""><b>5</b></span><span>生活分...<small>5篇</small></span></button>
+        <button class="topic yellow" data-preview aria-label="生活分享，12篇"><span class="topic-avatar"><img src="assets/space/topic-yellow.png" alt=""><b>12</b></span><span>生活分...<small>12篇</small></span></button>
+        <button class="topic black" data-preview aria-label="生活分享，2篇"><span class="topic-avatar"><img src="assets/space/topic-black.png" alt=""><b>5</b></span><span>生活分...<small>2篇</small></span></button>
+        <button class="topic blue" data-preview aria-label="生活分享，5篇"><span class="topic-avatar"><img src="assets/space/topic-blue.png" alt=""><b>5</b></span><span>生活分...<small>5篇</small></span></button>
+      </div>
+      <div class="feed-switch" role="group" aria-label="动态来源"><button aria-pressed="true">推荐</button><button aria-pressed="false">关注</button></div>
+      <div class="space-feed"></div>
+      <p class="empty" id="space-empty" role="status" hidden></p>
+      <div class="share-menu" id="space-share-menu" aria-label="分享类型">
+        <button data-preview><img src="assets/space/entertainment.svg" alt="">娱乐分享</button>
+        <button data-preview><img src="assets/space/professional.svg" alt="">专业分享</button>
+        <button data-preview><img src="assets/space/trading.svg" alt="">带单分享</button>
+      </div>
+      <template id="space-post">
+        <article class="space-post">
+          <div class="post-byline"><i aria-hidden="true"></i><div><strong>UOOQ</strong><small>11-10</small></div><button data-preview aria-label="更多选项"><img src="assets/space/more.svg" alt=""></button></div>
+          <div class="post-tags"><span><b>#</b>随手分享</span><span><b>#</b>生活灵感</span></div>
+          <p class="post-copy">Anthropic IPO进入倒计时，认购热度持续升温！上市估值能否获得市场认可？参与星球 #AnthropicIPO进展#话题讨论，前往 Outcomes预测上市表现，冲榜瓜分专属奖池！</p>
+          <div class="post-media" role="group" aria-label="预测卡片" tabindex="0"><i></i><i></i></div>
+          <div class="post-actions">
+            <button data-preview aria-label="评论"><img src="assets/space/comment.svg" alt="">1,052</button>
+            <button class="post-like" aria-label="点赞" aria-pressed="false"><img src="assets/space/like.svg" alt=""><span>8,162</span></button>
+            <button data-preview aria-label="分享动态"><img src="assets/space/share.svg" alt=""></button>
+            <button data-preview class="reward" aria-label="打赏"></button>
+          </div>
+        </article>
+      </template>
+    </main>
+    <main id="wallet" aria-label="钱包" hidden>
+      <div class="wallet-art" aria-hidden="true">
+        <img src="assets/wallet/yellow.svg" alt="" style="left:78.5307%; top:6.1006rem; width:30.3085%; transform:rotate(-77.78deg)">
+        <img src="assets/wallet/black.svg" alt="" style="left:26.9733%; top:-1.3944rem; width:25.6192%; transform:rotate(-33.12deg)">
+        <img src="assets/wallet/blue.svg" alt="" style="left:51.6933%; top:-1.5181rem; width:26.5451%; transform:rotate(160.23deg) scaleY(-1)">
+        <img src="assets/wallet/green.svg" alt="" style="left:74.3813%; top:-0.3387rem; width:32.0792%; transform:rotate(-19.77deg)">
+        <img src="assets/wallet/green-shade.svg" alt="" style="left:75.9307%; top:1.6400rem; width:18.8269%; transform:rotate(-19.77deg)">
+        <img src="assets/wallet/eyes.svg" alt="" style="left:78.6853%; top:2.5631rem; width:18.0715%; transform:rotate(-19.77deg)">
+        <img src="assets/wallet/star-green.svg" alt="" style="left:22.7040%; top:2.6731rem; width:2.6453%; transform:rotate(7.09deg)">
+        <img src="assets/wallet/star-yellow.svg" alt="" style="left:93.4533%; top:5.4763rem; width:4.5520%; transform:rotate(7.09deg)">
+      </div>
+      <section class="wallet-cash"><p>可用现金(USD)</p><div><strong data-amount>$1,250.00</strong><button data-preview>去充值</button></div></section>
+      <div class="wallet-tools">
+        <button data-preview><span><img src="assets/wallet/send.svg" alt=""></span>转出</button>
+        <button data-preview><span><img src="assets/wallet/withdraw.svg" alt=""></span>提现</button>
+        <button data-preview><span><img src="assets/wallet/exchange.svg" alt=""></span>兑换</button>
+        <button data-preview><span><img src="assets/wallet/history.svg" alt=""></span>历史</button>
+      </div>
+      <section class="wallet-assets"><div class="assets-heading"><h2>我的资产</h2><button id="visibility" aria-pressed="false" aria-label="隐藏金额"><img src="assets/wallet/visibility.svg" alt=""></button></div>
+        <h3>Available Funds</h3>
+        <ul>
+          <li><span class="wallet-coin"><img src="assets/wallet/usdc.svg" alt=""></span><div class="asset-name"><strong>USDC</strong><small>USD Coin</small></div><div class="asset-value"><strong data-amount>890</strong><small data-amount>≈ $880.62</small></div></li>
+          <li><span class="wallet-coin"><img src="assets/wallet/usdt.svg" alt=""></span><div class="asset-name"><strong>USDT</strong><small>USD Coin</small></div><div class="asset-value"><strong data-amount>0.00</strong><small data-amount>≈ $0.00</small></div></li>
+        </ul>
+        <h3>Portfolio</h3>
+        <ul>
+          <li><span class="wallet-coin"><img src="assets/wallet/czg.svg" alt=""></span><div class="asset-name"><strong>CZG <em>+12.5% Last Year</em></strong><small>Physical Gold Backed</small></div><div class="asset-value"><strong data-amount>4.50</strong><small data-amount>≈ $10,575.00</small></div></li>
+          <li><span class="wallet-coin"><img src="assets/wallet/minicopper.svg" alt=""><img class="coin-mark" src="assets/wallet/minicopper-mark.png" alt=""></span><div class="asset-name"><strong>Minicopper Shares</strong><small>Est. 8.5% APY</small></div><div class="asset-value"><strong data-amount>10,000.00</strong><small data-amount>≈ $10,000.00</small></div></li>
+        </ul>
+      </section>
+    </main>
     <footer>
       <nav aria-label="主导航">
-        <span><i class="home-icon"><img src="assets/nav-home.svg" alt=""></i>首页</span>
-        <a href="#market" aria-current="page"><img src="assets/nav-market.svg" alt="">行情</a>
-        <span><img src="assets/nav-space.svg" alt="">空间</span>
+        <a href="#home" aria-current="page"><i class="home-icon"><img src="assets/home/home-active.svg" alt=""></i>首页</a>
+        <a href="#market"><img src="assets/home/market-inactive.svg" alt="">行情</a>
+        <a href="#space"><img src="assets/nav-space.svg" alt="">空间</a>
         <span><img src="assets/nav-pay.svg" alt="">支付</span>
-        <span><img src="assets/nav-wallet.svg" alt="">钱包</span>
+        <a href="#wallet"><img src="assets/nav-wallet.svg" alt="">钱包</a>
       </nav>
       <div class="indicator" aria-hidden="true"></div>
     </footer>
   </div>
+  <dialog id="service-info" aria-labelledby="service-name">
+    <h2 id="service-name"></h2><p>此功能暂未开放</p><form method="dialog"><button>关闭</button></form>
+  </dialog>
   <template id="quote">
     <li class="quote">
       <div class="asset"><img class="coin" alt=""><div><div><b></b><span>/USDT</span></div><small class="volume"></small></div></div>

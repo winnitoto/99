@@ -1,7 +1,34 @@
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  src: local("HarmonyOS Sans SC"), local("HarmonyOS_Sans_SC"),
+       url("assets/fonts/HarmonyOS_Sans_SC_Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  src: local("HarmonyOS Sans SC Medium"), local("HarmonyOS_Sans_SC_Medium"),
+       url("assets/fonts/HarmonyOS_Sans_SC_Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  src: local("HarmonyOS Sans SC Bold"), local("HarmonyOS_Sans_SC_Bold"),
+       url("assets/fonts/HarmonyOS_Sans_SC_Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   /* 16px at the design width of 375px. Cap the mobile canvas on wide screens. */
   font-size: min(4.266667vw, 20.48px);
-  font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  font-family: "HarmonyOS Sans SC", sans-serif;
   color: #000;
   --muted: rgb(0 0 0 / 45%);
   --pill: #f3f3f2;
@@ -12,7 +39,7 @@
 * { box-sizing: border-box; }
 body, h2, p, ul { margin: 0; }
 body { background: #fff; }
-button, input { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { border: 0; background: transparent; cursor: pointer; }
 img { display: block; }
 .screen { max-width: 480px; margin: auto; min-height: 100vh; padding-top: env(safe-area-inset-top); }

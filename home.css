@@ -1,0 +1,53 @@
+[hidden] { display: none !important; }
+#home { width: 100%; margin: 0; }
+body[data-page="home"] .status { padding-left: 5.22%; font-size: .816rem; font-weight: 700; }
+body[data-page="home"] .status img { width: 3.89rem; }
+.welcome-art { width: 100%; aspect-ratio: 375 / 245.15; position: relative; overflow: clip; }
+.welcome-art img { position: absolute; pointer-events: none; }
+.home-inner { width: 90.05%; margin: auto; }
+.account-actions { display: grid; grid-template-columns: repeat(2,1fr); gap: 2.985%; margin-inline: .09rem; }
+.account-actions button, .more-quotes { border-radius: 3rem; height: 2.75rem; background: var(--pill); font-size: .875rem; font-weight: 500; }
+.account-actions button:first-child { background: #000; color: #fff; }
+.services, .service-strip { display: flex; align-items: center; gap: .466rem; }
+.services { margin: 1.5625rem 0; }
+.service-strip { overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to right, #000 88%, transparent); }
+.services button { display: inline-flex; align-items: center; justify-content: center; gap: .25rem; flex: none; height: 2.45rem; width: 4.375rem; background: var(--pill); border-radius: 2rem; font-size: .75rem; }
+.services img { width: 1.5rem; }
+#all-services { width: 4.08rem; }
+#all-services img { width: 1.05rem; }
+.services.expanded { flex-wrap: wrap; }
+.services.expanded .service-strip { flex-wrap: wrap; mask-image: none; }
+.promotion { position: relative; aspect-ratio: 335 / 100; background: url('assets/home/banner.svg') center / 100% 100% no-repeat; padding: 1.1rem 5.5%; }
+.promotion h2 { font-size: 1rem; color: #222; }
+.promotion p { max-width: 12.47rem; font-size: .75rem; color: #808080; line-height: 1rem; margin-top: .38rem; }
+.promotion img { position: absolute; width: 22.1%; right: 3.8%; top: 0; }
+.home-filters { margin: 1.56rem -5.53% 1rem 0; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; gap: .466rem; }
+.home-filters button { display: flex; align-items: center; gap: .12rem; flex: none; font-size: .875rem; padding: .466rem .816rem; line-height: 1.1rem; border-radius: 2rem; color: var(--muted); }
+.home-filters img { width: .816rem; transform: rotate(180deg); }
+.home-filters [aria-pressed=true] { background: #000; color: white; }
+.ticker-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.76%; }
+.ticker-cards article { padding: .933rem; background: var(--pill); border-radius: 1.166rem; }
+.ticker-cards h3, .news h3 { display: flex; align-items: center; gap: .233rem; margin: 0; font-size: .75rem; }
+.ticker-icon, .news-icon { width: 1.166rem; flex: none; position: relative; }
+.ticker-icon img, .news-icon img { width: 100%; }
+.masked::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: black; }
+.ticker-cards b { display: block; font-size: .875rem; font-weight: 500; margin-top: .466rem; line-height: 1rem; }
+.ticker-cards small { display: block; color: #fc5856; font-size: .583rem; line-height: .933rem; }
+.ticker-trend { width: 100%; }
+#home-quotes { margin-top: .816rem; }
+#home-quotes .asset { gap: .35rem; }
+.more-quotes { display: grid; place-items: center; background: #f0f0f0; color: #222; font-weight: 700; text-decoration: none; margin-top: .933rem; height: 2.5rem; }
+.news { margin-top: 2.45rem; }
+.news h2 { font-size: 1.166rem; color: #222; margin-bottom: 1.166rem; }
+.news article { padding-block: .233rem; }
+.news article + article { margin-top: 1.4rem; }
+.news h3 { gap: .35rem; font-size: .875rem; }
+.news-icon { width: 1.283rem; }
+.news em { margin-left: auto; color: #fc5856; font-size: .816rem; font-style: normal; }
+.news p { margin: .466rem 0 .233rem; font-size: 1rem; font-weight: 500; line-height: 1.375rem; }
+.news small { display: block; color: var(--muted); font-size: .75rem; line-height: 1rem; }
+#service-info { border: none; border-radius: 1rem; padding: 1.5rem; width: min(80%, 20rem); }
+#service-info::backdrop { background: #0006; }
+#service-info h2 { font-size: 1.125rem; }
+#service-info p { font-size: .875rem; color: #666; margin: 1rem 0; }
+#service-info button { padding: .5rem 1rem; border-radius: 2rem; background: var(--pill); }
